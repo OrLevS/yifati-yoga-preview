@@ -232,7 +232,7 @@
       '<section class="rp-lead">' + paras(r.lead) + '</section>' +
       (r.program ? '<section class="rp-block"><h2 class="rp-h">מה בתוכנית?</h2><ul class="rp-list">' + list(r.program) + '</ul></section>' : '') +
       (sched ? '<section class="rp-block"><h2 class="rp-h">לו״ז</h2><ul class="rp-schedule">' + sched + '</ul></section>' : '') +
-      (gal.length ? '<section class="rp-block"><h2 class="rp-h">רגעים מהמקום</h2><div class="rp-gallery">' + gal.map(function (g, i) {
+      (gal.length ? '<section class="rp-block"><h2 class="rp-h">רגעים מהריטריטים</h2><div class="rp-gallery">' + gal.map(function (g, i) {
         return '<button type="button" class="rp-shot" data-full="' + esc(g) + '" aria-label="להגדלת תמונה ' + (i + 1) + '"><img src="' + esc(g) + '" alt="" loading="lazy"></button>';
       }).join('') + '</div></section>' : '') +
       '<section class="rp-block rp-about">' + (aboutImg ? '<img class="rp-about-photo" src="' + esc(aboutImg) + '" alt="יפעת" loading="lazy">' : '') +
