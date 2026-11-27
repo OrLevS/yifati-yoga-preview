@@ -486,3 +486,6 @@ html{scroll-padding-top:96px}
 /* Card illustrations in the logo style */
 .card-ill{display:block;width:110px;height:110px;margin:0 auto 8px;object-fit:contain}
 @media (max-width:720px){.card-ill{width:96px;height:96px}}
+
+/* Keep highlighted phrases together on one line */
+.intro .hl,.about-text .hl,.retreats-text .hl,.together .hl{display:inline-block}
