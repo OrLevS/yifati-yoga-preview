@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Hand-drawn line icons in the logo's language: a gray stroke with a pink stroke beside it,
+       slightly rough edges. Each <symbol> is drawn by <use href="assets/line-icons.svg#id">. -->
+  <defs>
+    <filter id="brush" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8"/>
+    </filter>
+    <style>
+      .g{fill:none;stroke:#a7a3a4;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+      .p{fill:none;stroke:#eab8c6;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;transform:translate(1.8px,1.4px)}
+      .d{fill:none;stroke:#6f6a6c;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+    </style>
+  </defs>
+
+  <!-- Retreat: sun, hills, sea -->
+  <symbol id="retreat" viewBox="0 0 120 120"><g filter="url(#brush)">
+    <path class="p" d="M48 48a12 12 0 1 1 24 0M14 80q22-30 44-4q18-22 48 4M18 96q10-6 20 0t20 0t20 0t20 0"/>
+    <path class="g" d="M48 48a12 12 0 1 1 24 0M14 80q22-30 44-4q18-22 48 4M18 96q10-6 20 0t20 0t20 0t20 0"/>
+    <path class="d" d="M60 26v-6M44 33l-4-4M76 33l4-4"/>
+  </g></symbol>
+
+  <!-- Private class: one seated figure, hands at the heart -->
+  <symbol id="private" viewBox="0 0 120 120"><g filter="url(#brush)">
+    <path class="p" d="M60 22a10 10 0 1 1-.1 0M42 74c2-16 8-24 18-24s16 8 18 24M60 56v12M34 86c14-10 38-10 52 0c-14 8-38 8-52 0z"/>
+    <path class="g" d="M60 22a10 10 0 1 1-.1 0M42 74c2-16 8-24 18-24s16 8 18 24M60 56v12M34 86c14-10 38-10 52 0c-14 8-38 8-52 0z"/>
+    <path class="d" d="M26 100h68"/>
+  </g></symbol>
+
+  <!-- Group classes: three seated figures -->
+  <symbol id="group" viewBox="0 0 120 120"><g filter="url(#brush)">
+    <path class="p" d="M30 46a7 7 0 1 1-.1 0M60 40a8 8 0 1 1-.1 0M90 46a7 7 0 1 1-.1 0M19 80c0-14 5-20 11-20s11 6 11 20M48 78c0-16 5-22 12-22s12 6 12 22M79 80c0-14 5-20 11-20s11 6 11 20"/>
+    <path class="g" d="M30 46a7 7 0 1 1-.1 0M60 40a8 8 0 1 1-.1 0M90 46a7 7 0 1 1-.1 0M19 80c0-14 5-20 11-20s11 6 11 20M48 78c0-16 5-22 12-22s12 6 12 22M79 80c0-14 5-20 11-20s11 6 11 20"/>
+    <path class="d" d="M14 90q46 12 92 0"/>
+  </g></symbol>
+
+  <!-- Touch therapy: an open hand with a small heart -->
+  <symbol id="touch" viewBox="0 0 120 120"><g filter="url(#brush)">
+    <path class="p" d="M44 100V64c0-6 7-6 7 0V48c0-6 7-6 7 0v-4c0-6 7-6 7 0v6c0-6 7-6 7 0v22c4-7 13-5 9 3L70 100M60 30c-3-6-11-3-8 3l8 8l8-8c3-6-5-9-8-3z"/>
+    <path class="g" d="M44 100V64c0-6 7-6 7 0V48c0-6 7-6 7 0v-4c0-6 7-6 7 0v6c0-6 7-6 7 0v22c4-7 13-5 9 3L70 100M60 30c-3-6-11-3-8 3l8 8l8-8c3-6-5-9-8-3z"/>
+  </g></symbol>
+
+  <!-- Extras: lotus and section wave -->
+  <symbol id="lotus" viewBox="0 0 120 60"><g filter="url(#brush)">
+    <path class="p" d="M60 52C48 40 50 22 60 10c10 12 12 30 0 42zM60 52C44 50 34 40 30 28c14 2 24 10 30 24zM60 52c16-2 26-12 30-24c-14 2-24 10-30 24zM20 54h80"/>
+    <path class="g" d="M60 52C48 40 50 22 60 10c10 12 12 30 0 42zM60 52C44 50 34 40 30 28c14 2 24 10 30 24zM60 52c16-2 26-12 30-24c-14 2-24 10-30 24zM20 54h80"/>
+  </g></symbol>
+  <symbol id="wave" viewBox="0 0 600 40"><g filter="url(#brush)">
+    <path class="p" d="M10 22c40-16 80-16 120 0s80 16 120 0s80-16 120 0s80 16 120 0s60-10 100-4"/>
+    <path class="g" d="M10 22c40-16 80-16 120 0s80 16 120 0s80-16 120 0s80 16 120 0s60-10 100-4"/>
+  </g></symbol>
+  <symbol id="wave-lotus" viewBox="0 0 600 60"><g filter="url(#brush)">
+    <path class="p" d="M10 46c60-10 140-10 230-2M360 44c90-8 170-8 230 2M300 50c-10-10-9-26 0-36c9 10 10 26 0 36zM300 50c-14-2-24-10-28-20c12 2 22 8 28 20zM300 50c14-2 24-10 28-20c-12 2-22 8-28 20z"/>
+    <path class="g" d="M10 46c60-10 140-10 230-2M360 44c90-8 170-8 230 2M300 50c-10-10-9-26 0-36c9 10 10 26 0 36zM300 50c-14-2-24-10-28-20c12 2 22 8 28 20zM300 50c14-2 24-10 28-20c-12 2-22 8-28 20z"/>
+  </g></symbol>
+</svg>
