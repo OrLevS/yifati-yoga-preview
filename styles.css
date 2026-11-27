@@ -489,3 +489,8 @@ html{scroll-padding-top:96px}
 
 /* Keep highlighted phrases together on one line */
 .intro .hl,.about-text .hl,.retreats-text .hl,.together .hl{display:inline-block}
+
+/* Testimonials on retreat pages */
+.rp-testimonials{margin:24px 0 0}
+.rp-body-end{padding-top:8px}
+.rp-body-end:empty{display:none}

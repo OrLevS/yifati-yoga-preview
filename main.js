@@ -58,11 +58,13 @@
   }
 
   /* ---------- Testimonials carousel (RTL: moving forward is a negative scrollLeft) ---------- */
-  var track = document.getElementById('quotes');
-  var carPrev = document.getElementById('car-prev');
-  var carNext = document.getElementById('car-next');
-  var syncArrows = function () {};
-  if (track && carPrev && carNext) {
+  var track, syncArrows = function () {};
+  function initCarousel() {
+    track = document.getElementById('quotes');
+    var carPrev = document.getElementById('car-prev');
+    var carNext = document.getElementById('car-next');
+    if (!track || !carPrev || !carNext || track.dataset.bound) return;
+    track.dataset.bound = '1';
     syncArrows = function () {
       var max = track.scrollWidth - track.clientWidth;
       var pos = Math.abs(track.scrollLeft);
@@ -81,6 +83,21 @@
     track.addEventListener('scroll', syncArrows, { passive: true });
     window.addEventListener('resize', syncArrows);
     syncArrows();
+  }
+  initCarousel();
+
+  function quoteHtml(q) {
+    var initial = /^משתתפ/.test(q.name) || !q.name ? '♡' : q.name.charAt(0);
+    return '<figure class="quote"><figcaption><span class="avatar" aria-hidden="true">' + esc(initial) + '</span><span><strong>' + esc(q.name) + '</strong>' +
+      (q.context ? '<small>' + esc(q.context) + '</small>' : '') + '</span></figcaption><blockquote>' + paras(q.text) + '</blockquote></figure>';
+  }
+  function testimonialsSection(list) {
+    if (!list || !list.length) return '';
+    return '<section class="testimonials band rp-testimonials"><h2 class="section-title">אנשים מפרגנים</h2><div class="carousel">' +
+      '<button class="car-btn" id="car-prev" type="button" aria-label="להמלצה הקודמת"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>' +
+      '<div class="quotes" id="quotes" tabindex="0" role="region" aria-label="המלצות">' + list.map(quoteHtml).join('') + '</div>' +
+      '<button class="car-btn" id="car-next" type="button" aria-label="להמלצה הבאה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+      '</div></section>';
   }
 
   /* ---------- Hide the floating mobile button once the form is on screen ---------- */
@@ -178,11 +195,7 @@
     setHomeEventsLd(d.retreats);
 
     if (track && d.testimonials && d.testimonials.length) {
-      track.innerHTML = d.testimonials.map(function (q) {
-        var initial = /^משתתפ/.test(q.name) || !q.name ? '♡' : q.name.charAt(0);
-        return '<figure class="quote"><figcaption><span class="avatar" aria-hidden="true">' + esc(initial) + '</span><span><strong>' + esc(q.name) + '</strong>' +
-          (q.context ? '<small>' + esc(q.context) + '</small>' : '') + '</span></figcaption><blockquote>' + paras(q.text) + '</blockquote></figure>';
-      }).join('');
+      track.innerHTML = d.testimonials.map(quoteHtml).join('');
       track.scrollLeft = 0;
       syncArrows();
     }
@@ -242,6 +255,7 @@
         (r.price ? '<p class="rp-amount">' + esc(r.price) + ' <span>' + esc(r.priceNote) + '</span></p>' : '') +
         (r.includes ? '<p class="rp-inc-title">העלות כוללת:</p><ul class="rp-list">' + list(r.includes) + '</ul>' : '') + '</section>' : '') +
       (r.closing ? '<p class="rp-closing">' + lines(r.closing).map(rich).join('<br>') + '<br>מחכה לכם, יפעת</p>' : '') +
+      '</div>' + testimonialsSection(d && d.testimonials) + '<div class="rp-body rp-body-end">' +
       (myFaq.length ? '<section class="rp-block rp-faq"><h2 class="rp-h">שאלות נפוצות</h2>' + myFaq.map(function (f) {
         return '<details><summary>' + esc(f.q) + '</summary>' + paras(f.a) + '</details>';
       }).join('') + '</section>' : '') +
@@ -256,6 +270,7 @@
       return;
     }
     main.innerHTML = renderRetreat(r, d.faq, d);
+    initCarousel();
     document.title = r.title + ' ' + r.date + ' - יוגה עם יפעתי';
     var desc = document.querySelector('meta[name=description]');
     if (desc) desc.setAttribute('content', (r.kind + ' ב' + r.place + ' ' + r.date + ' עם יפעת. ' + lines(r.lead)[0]).replace(/\*/g, '').slice(0, 155));
@@ -271,12 +286,24 @@
 
   // "18-21.11" or "14.11" (optionally ".2027"); without a year, the next upcoming occurrence
   function parseDates(s) {
+    var now = new Date();
+    function year(mo, d, explicit) {
+      var y = explicit ? (String(explicit).length === 2 ? 2000 + +explicit : +explicit) : now.getFullYear();
+      if (!explicit && new Date(y, mo - 1, d) < new Date(now.getTime() - 60 * 864e5)) y++;
+      return y;
+    }
+    // "30.12-2.1": start and end in different months (the end may roll into the next year)
+    var x = String(s || '').match(/(\d{1,2})\.(\d{1,2})(?:\.(\d{2,4}))?\s*-\s*(\d{1,2})\.(\d{1,2})(?:\.(\d{2,4}))?/);
+    if (x) {
+      var y1 = year(+x[2], +x[1], x[3]);
+      var y2 = x[6] ? year(+x[5], +x[4], x[6]) : (+x[5] < +x[2] ? y1 + 1 : y1);
+      return { y: y1, mo: +x[2], d1: +x[1], y2: y2, mo2: +x[5], d2: +x[4] };
+    }
+    // "18-21.11" or "14.11" (optionally ".2027")
     var m = String(s || '').match(/(\d{1,2})(?:\s*-\s*(\d{1,2}))?\.(\d{1,2})(?:\.(\d{2,4}))?/);
     if (!m) return null;
-    var d1 = +m[1], d2 = +(m[2] || m[1]), mo = +m[3], now = new Date();
-    var y = m[4] ? (m[4].length === 2 ? 2000 + +m[4] : +m[4]) : now.getFullYear();
-    if (!m[4] && new Date(y, mo - 1, d2) < new Date(now.getTime() - 60 * 864e5)) y++;
-    return { y: y, mo: mo, d1: d1, d2: d2 };
+    var d2 = +(m[2] || m[1]), mo = +m[3], y = year(mo, d2, m[4]);
+    return { y: y, mo: mo, d1: +m[1], y2: y, mo2: mo, d2: d2 };
   }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
 
@@ -284,7 +311,7 @@
     var dt = parseDates(r.date);
     if (!dt) return null;
     var tz = dt.mo >= 4 && dt.mo <= 10 ? '+03:00' : '+02:00';
-    var day1 = dt.y + '-' + pad(dt.mo) + '-' + pad(dt.d1), day2 = dt.y + '-' + pad(dt.mo) + '-' + pad(dt.d2);
+    var day1 = dt.y + '-' + pad(dt.mo) + '-' + pad(dt.d1), day2 = dt.y2 + '-' + pad(dt.mo2) + '-' + pad(dt.d2);
     var times = lines(r.schedule).map(function (l) { return (l.split('|')[0] || '').trim(); }).filter(function (t) { return /^\d{1,2}:\d{2}$/.test(t); });
     var start = times.length ? day1 + 'T' + pad(+times[0].split(':')[0]) + ':' + times[0].split(':')[1] + ':00' + tz : day1;
     var end = times.length > 1 ? day2 + 'T' + pad(+times[times.length - 1].split(':')[0]) + ':' + times[times.length - 1].split(':')[1] + ':00' + tz : day2;
