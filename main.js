@@ -259,6 +259,10 @@
       (myFaq.length ? '<section class="rp-block rp-faq"><h2 class="rp-h">שאלות נפוצות</h2>' + myFaq.map(function (f) {
         return '<details><summary>' + esc(f.q) + '</summary>' + paras(f.a) + '</details>';
       }).join('') + '</section>' : '') +
+      '<section class="rp-block rp-follow"><h2 class="rp-h">להישאר בקשר</h2>' +
+        '<p>הצטרפו לקבוצת הווטסאפ השקטה כדי לשמוע ראשונים על הריטריטים הבאים, ועקבו אחריי באינסטגרם.</p>' +
+        '<div class="rp-follow-links"><a class="btn btn-dark" href="' + esc((d && d.whatsappGroup) || WHATSAPP_GROUP) + '" target="_blank" rel="noopener">לקבוצת הווטסאפ השקטה לעדכונים</a>' +
+        '<a class="hero-link" href="https://www.instagram.com/ifatyoga" target="_blank" rel="noopener">לעקוב באינסטגרם</a></div></section>' +
       '</div>';
   }
 

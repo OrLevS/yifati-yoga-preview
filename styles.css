@@ -494,3 +494,8 @@ html{scroll-padding-top:96px}
 .rp-testimonials{margin:24px 0 0}
 .rp-body-end{padding-top:8px}
 .rp-body-end:empty{display:none}
+
+/* Retreat pages: stay in touch */
+.rp-follow{text-align:center}
+.rp-follow p{margin:0 0 20px}
+.rp-follow-links{display:flex;gap:24px;align-items:center;justify-content:center;flex-wrap:wrap}
