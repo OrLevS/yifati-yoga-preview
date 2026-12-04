@@ -228,7 +228,8 @@
 
   function renderRetreat(r, faq, d) {
     var t = (d && d.texts) || {};
-    var aboutText = t.retreat_about || DEFAULT_RETREAT_ABOUT;
+    // Retreat pages show the full "about" text from the home page, unless the sheet has a separate retreat_about text
+    var aboutText = t.retreat_about || t.about || DEFAULT_RETREAT_ABOUT;
     var aboutImg = imgSrc((d && d.images && d.images.about) || 'assets/images/about-portrait.jpg');
     var sched = lines(r.schedule).map(function (l) {
       var parts = l.split('|');
