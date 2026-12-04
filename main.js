@@ -23,8 +23,8 @@
   function list(s) { return lines(s).map(function (l) { return '<li>' + rich(l) + '</li>'; }).join(''); }
   function imgSrc(u) { u = String(u || '').trim(); return /^(https:\/\/|assets\/)/.test(u) ? u : ''; }
   // Retreats that have their own static page (better link previews and search results); the rest use retreat.html?r=
-  var STATIC_PAGES = ['sdot-yam-14-11', 'sinai-18-21-11', 'sinai-16-19-12', 'sdot-yam-26-12'];
-  function retreatHref(id) { return STATIC_PAGES.indexOf(id) >= 0 ? 'retreat-' + id + '.html' : 'retreat.html?r=' + encodeURIComponent(id); }
+  var STATIC_PAGES = { 'sdot-yam-14-11': 'retreat-sdot-yam-14-11.html', 'sinai-18-21-11': 'retreat-sinai-18-21-11.html', 'sinai-16-19-12': 'retreat-sinai-16-19-12.html', 'sdot-yam-26-12': 'retreat-sdot-yam-26-12.html', 'sinai-30/12-2/1': 'retreat-sinai-30-12-2-1.html' };
+  function retreatHref(id) { return STATIC_PAGES[id] || 'retreat.html?r=' + encodeURIComponent(id); }
   function retreatLabel(r) { return 'ריטריט ' + r.place + ' ' + r.date; }
 
   /* ---------- Reveal sections on scroll ---------- */
